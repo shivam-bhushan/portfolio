@@ -7,13 +7,13 @@ const EXP = [
   {
     role: 'Software Engineer 2', org: 'Walmart Global Tech, Bangalore', span: 'Jan 2025 — Present',
     pts: [
-      'Scaled a Google ADK-based AI agent service from a few hundred to 10,000 users by finding event-loop blocking as the main bottleneck and converting synchronous calls to non-blocking async I/O, cutting per-request wait time for CPU from 600–800ms to ~5ms.',
-      "Engineered core components of an internal self-serve reporting and alerting platform (Node.js, Python; 3-engineer team) that turns analysts' ad-hoc KPI queries into scheduled reports and threshold alerts; its engine sends 50K–60K emails daily with zero duplicate or lost deliveries, validated under 20% fault injection.",
-      "Owned the platform's AI agent skills framework, which lets users add custom capabilities to the agent, end-to-end (TypeScript, PostgreSQL) across the agent, backend, and APIs; upgraded skills from single prompt files to packages that bundle reference files and executable scripts, with sandboxed execution and input validation.",
+      'Scaled DannY, a Google ADK-based AI agent service, from a few hundred to 10,000 users by finding event-loop blocking as the main bottleneck and converting synchronous calls to non-blocking async I/O, cutting per-request wait time for CPU from 600–800ms to ~5ms.',
+      "Engineered core components of DannY, Walmart's internal data analytics agent: a self-serve reporting and alerting service (Node.js, Python; 3-engineer team) that turns analysts' ad-hoc KPI queries into scheduled reports and threshold alerts; its engine sends 50K–60K emails daily with zero duplicate or lost deliveries, validated under 20% fault injection.",
+      "Owned DannY's agent skills framework, which lets users add custom capabilities to the agent, end-to-end (TypeScript, PostgreSQL) across the agent, backend, and APIs; upgraded skills from single prompt files to packages that bundle reference files and executable scripts, with sandboxed execution and input validation.",
       'Drove adoption to 18x month-over-month growth in custom-skill usage; set review guidelines that blocked 200+ non-compliant skills, launched skill sharing across teams, and led UI delivery through task ownership and QA.',
       'Diagnosed compatibility issues blocking multi-factor authentication (MFA) rollout across 5,000+ Airflow data pipelines in 7 international markets, enabling enforcement without breaking older or newer pipeline versions ahead of a 14-day compliance deadline.',
       'Automated migration of thousands of Airflow data pipelines to a newer platform version using Python and GCP APIs, cutting migration time from ~40 to ~15 minutes per pipeline.',
-      "Shipped the reporting platform's monitoring service, which uses ML-based anomaly detection to flag unusual behavior across multiple data sources; owned its testing, Kubernetes/Docker deployments, and production debugging.",
+      "Shipped the reporting service's monitoring service, which uses ML-based anomaly detection to flag unusual behavior across multiple data sources; owned its testing, Kubernetes/Docker deployments, and production debugging.",
     ],
   },
   {

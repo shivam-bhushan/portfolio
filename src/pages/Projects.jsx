@@ -3,6 +3,31 @@ import { Card } from '../components/Card.jsx';
 import { Tag } from '../components/Tag.jsx';
 import { PROJECTS } from '../content/projects.js';
 
+function Accordion({ sections }) {
+  const [open, setOpen] = React.useState(null);
+  return (
+    <div style={{ margin: '0 0 20px', borderTop: '1px solid var(--border-subtle)' }}>
+      {sections.map((sec, i) => {
+        const isOpen = open === i;
+        return (
+          <div key={sec.title} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
+            <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : i)}
+              style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', background: 'none', border: 0, padding: '12px 0', cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: 14, fontWeight: 500, color: 'var(--fg-0)', textAlign: 'left' }}>
+              {sec.title}
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--fg-2)' }}>{isOpen ? '−' : '+'}</span>
+            </button>
+            {isOpen && (
+              <ul style={{ margin: '0 0 14px', paddingLeft: 18, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {sec.pts.map((pt) => <li key={pt} style={{ fontFamily: 'var(--font-body)', fontSize: 13, lineHeight: 1.6, color: 'var(--fg-1)' }}>{pt}</li>)}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 const KINDS = ['All', 'Product', 'Backend', 'Tools', 'Web'];
 
 export function Projects() {
@@ -28,6 +53,7 @@ export function Projects() {
             <Card key={p.name} label={p.year}>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'var(--text-xl)', letterSpacing: 'var(--tracking-display)', color: 'var(--fg-0)', marginBottom: 10 }}>{p.name}</div>
               <p style={{ fontFamily: 'var(--font-body)', fontSize: 14, lineHeight: 1.65, color: 'var(--fg-1)', margin: '0 0 20px' }}>{p.desc}</p>
+              {p.sections && <Accordion sections={p.sections} />}
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
                 {p.tags.map((t) => <Tag key={t}>{t}</Tag>)}
                 {p.link && (
