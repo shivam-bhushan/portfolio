@@ -7,19 +7,19 @@ const EXP = [
   {
     role: 'Software Engineer 2', org: 'Walmart Global Tech, Bangalore', span: 'Jan 2025 — Present',
     pts: [
-      'Built a full-stack, LLM-powered Airflow DAG generation platform using React, FastAPI, and Google ADK, enabling users to create workflows through a conversational interface with retrieval-augmented generation and agentic orchestration in production.',
-      'Developed an ML-powered natural-language analytics assistant (Walmart AI Hackathon) using LangChain-backed pipelines, allowing business users to query data insights conversationally.',
-      "Engineered core components of DannY (3-engineer team), a self-serve scheduling and alerting platform that turns analysts' ad-hoc KPI queries into recurring reports and threshold alerts; its engine processes 50K–60K daily email deliveries with zero duplicate or lost deliveries, validated through fault-injection testing with 20% injected faults.",
-      "Built DannY's watchdog service with ML-based anomaly detection across multiple sensors; owned automated unit and integration testing, Kubernetes deployments using Docker and CI/CD, and production debugging of scheduling, delivery, API, and performance issues.",
-      'Diagnosed compatibility blockers preventing MFA enforcement across 5,000+ Airflow DAGs in 7 markets, enabling backward and forward-compatible enforcement within a 14-day compliance deadline.',
-      'Automated migration of thousands of Airflow DAGs across platform versions using Python and GCP APIs, reducing migration time from ~40 to ~15 minutes per DAG.',
-      'Developed reusable Node.js SSO middleware that reduced authentication setup effort for new applications by ~80%; established CI/CD pipelines for platform microservices.',
+      'Scaled a Google ADK-based AI agent service from a few hundred to 10,000 users by finding event-loop blocking as the main bottleneck and converting synchronous calls to non-blocking async I/O, cutting per-request wait time for CPU from 600–800ms to ~5ms.',
+      "Engineered core components of an internal self-serve reporting and alerting platform (Node.js, Python; 3-engineer team) that turns analysts' ad-hoc KPI queries into scheduled reports and threshold alerts; its engine sends 50K–60K emails daily with zero duplicate or lost deliveries, validated under 20% fault injection.",
+      "Owned the platform's AI agent skills framework, which lets users add custom capabilities to the agent, end-to-end (TypeScript, PostgreSQL) across the agent, backend, and APIs; upgraded skills from single prompt files to packages that bundle reference files and executable scripts, with sandboxed execution and input validation.",
+      'Drove adoption to 18x month-over-month growth in custom-skill usage; set review guidelines that blocked 200+ non-compliant skills, launched skill sharing across teams, and led UI delivery through task ownership and QA.',
+      'Diagnosed compatibility issues blocking multi-factor authentication (MFA) rollout across 5,000+ Airflow data pipelines in 7 international markets, enabling enforcement without breaking older or newer pipeline versions ahead of a 14-day compliance deadline.',
+      'Automated migration of thousands of Airflow data pipelines to a newer platform version using Python and GCP APIs, cutting migration time from ~40 to ~15 minutes per pipeline.',
+      "Shipped the reporting platform's monitoring service, which uses ML-based anomaly detection to flag unusual behavior across multiple data sources; owned its testing, Kubernetes/Docker deployments, and production debugging.",
     ],
   },
   {
     role: 'Research and Development Intern', org: 'IIT Madras, Chennai', span: 'Jan 2024 — Jul 2024',
     pts: [
-      'Designed a desktop GUI (Electron, React.js, Node.js) for a Vessel Management System, consolidating multiple backend endpoints, and built REST APIs plus a React Native app for real-time data transmission between sailors and navigating officers.',
+      'Developed an Electron/React desktop GUI for a Vessel Management System, plus REST APIs and a React Native app for real-time sailor-to-officer data transmission.',
     ],
   },
 ];
@@ -28,12 +28,11 @@ const PROJECTS = [
     name: 'Kado', org: 'kado.studio', span: '2025',
     pts: [
       'Solo-building an AI-native platform that helps marketing agencies plan, create, and launch ad campaigns faster. (TypeScript, React, Node.js, Prisma, GCP Cloud Run, Claude API)',
-      'Designed the orchestration engine: a durable workflow executor chaining 14+ steps (brand scraping, AI copy and image generation, human-in-the-loop approval gates, Meta Ads publishing, performance sync), using a clean-architecture split that isolates business logic from Prisma, the Meta API, and AI providers.',
-      'Built the Meta Ads publishing pipeline end-to-end (campaign → ad set → creative), with objective-specific optimization-goal mapping and a self-healing recovery path for stale or orphaned ad-account links.',
+      'Designed the orchestration engine: a durable workflow executor chaining 14+ steps (brand scraping, AI copy/image generation, human approval gates, Meta Ads publishing, performance sync), with clean architecture isolating business logic from Prisma, Meta, and AI providers.',
     ],
   },
 ];
-const SKILLS = ['Python', 'JavaScript (ES6+)', 'SQL', 'React.js', 'Tailwind CSS', 'HTML5/CSS3', 'FastAPI', 'Node.js', 'Express.js', 'RESTful API Design', 'Microservices', 'LangChain', 'Google ADK', 'RAG Architectures', 'Prompt Engineering', 'Agentic Workflows', 'PostgreSQL', 'MySQL', 'Kafka', 'Redis', 'GCP', 'Docker', 'Kubernetes', 'CI/CD', 'Git'];
+const SKILLS = ['Python', 'JavaScript (ES6+)', 'TypeScript', 'SQL', 'React.js', 'Next.js', 'Tailwind CSS', 'HTML5/CSS3', 'FastAPI', 'Node.js', 'Express.js', 'RESTful API Design', 'Microservices', 'LangChain', 'Google ADK', 'RAG Architectures', 'Prompt Engineering', 'Agentic Workflows', 'PostgreSQL', 'MySQL', 'Kafka', 'Redis', 'GCP (Dataproc, GCS)', 'Docker', 'Kubernetes', 'CI/CD', 'Git'];
 
 export function Resume() {
   return (
@@ -53,9 +52,12 @@ export function Resume() {
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>{SKILLS.map((s) => <Tag key={s}>{s}</Tag>)}</div>
           </div>
           <div>
-            <SectionLabel rule={false} style={{ marginBottom: 12 }}>Awards</SectionLabel>
+            <SectionLabel rule={false} style={{ marginBottom: 12 }}>Certifications & Awards</SectionLabel>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, lineHeight: 1.6, color: 'var(--fg-1)', margin: '0 0 12px' }}>
+              Applied AI for Real-World Applications (Certificate of Merit, 95%) — IIT Kharagpur, Jul – Oct 2026.
+            </p>
             <p style={{ fontFamily: 'var(--font-body)', fontSize: 13, lineHeight: 1.6, color: 'var(--fg-1)', margin: 0 }}>
-              Walmart Bravo Award — recognized as an early adopter of GenAI and for proactively building automation tools from the ground up, driving measurable impact on developer productivity and AI adoption across the data organization.
+              Walmart Bravo Award — recognized as an early GenAI adopter for building automation tools from the ground up that boosted developer productivity and AI adoption across the data organization.
             </p>
           </div>
         </div>
@@ -95,7 +97,7 @@ export function Resume() {
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--fg-2)', paddingTop: 3 }}>Sept 2020 — Jun 2024</div>
             <div>
               <div style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: 'var(--text-lg)', letterSpacing: 'var(--tracking-display)', color: 'var(--fg-0)' }}>B.Tech, Computer Science and Engineering</div>
-              <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--fg-2)', marginTop: 4 }}>SRM Institute of Science and Technology, Chennai</div>
+              <div style={{ fontFamily: 'var(--font-body)', fontSize: 13, color: 'var(--fg-2)', marginTop: 4 }}>SRM Institute of Science and Technology</div>
             </div>
           </div>
         </div>
